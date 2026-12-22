@@ -1,11 +1,15 @@
 services:
   jekyll:
     container_name: online-cv
-    image: jekyll/builder:4.0
-    command: jekyll serve --watch --force_polling --verbose --livereload --host 0.0.0.0
+    image: ruby:3.4.13
+    working_dir: /srv/jekyll
+    command: >-
+      sh -c "gem install bundler -v 2.6.9 --no-document && bundle _2.6.9_ install && bundle _2.6.9_ exec jekyll serve --watch --force_polling --verbose --livereload --host 0.0.0.0"
     volumes:
       - .:/srv/jekyll:Z
-    environment:
-      JEKYLL_VERSION: 3.8
+      - gems:/usr/local/bundle
     ports:
       - 4000:4000
+
+volumes:
+  gems:
